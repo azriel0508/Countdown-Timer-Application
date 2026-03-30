@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!-- Standard HTML5 doctype — keeps things modern -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Without this, mobile browsers zoom out and everything looks tiny -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Countdown Timer</title>
+  <!-- Pull in our stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Top nav bar with the app title and a Timer button -->
+  <nav>
+    <h1>Countdown Timer</h1>
+    <button class="nav-btn">Timer</button>
+  </nav>
+
+  <!-- Everything visible on the page lives here -->
+  <main>
+
+    <!-- The apple image and the countdown sit in the same container
+         so we can overlay the text on top of the image -->
+    <div class="apple-container">
+      <!-- applenobg.png should be in the same folder as this file -->
+      <img src="applenobg.png" alt="Apple" class="apple-img" />
+
+      <!-- This is the live countdown display — JS updates it by targeting id="timer" -->
+      <p id="timer">01:00</p>
+    </div>
+
+    <!-- Start / Pause / Stop controls -->
+    <div class="controls">
+      <button id="startBtn" onclick="startTimer()">Start</button>
+      <!-- Pause and Stop stay disabled until the timer is actually running -->
+      <button id="pauseBtn" onclick="pauseTimer()" disabled>Pause</button>
+      <button id="stopBtn"  onclick="stopTimer()"  disabled>Stop</button>
+    </div>
+
+  </main>
+
+  <!-- Loading the script here (end of body) means all the HTML above
+       already exists when JS runs, so getElementById etc. won't fail -->
+  <script src="script.js"></script>
+</body>
+</html>

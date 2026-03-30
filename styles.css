@@ -1,0 +1,164 @@
+/* Google Fonts import — must be at the very top
+   Orbitron is used for the timer text (required by Task 2)
+   Roboto is used for the buttons (required by Task 2) */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Roboto&display=swap');
+
+/* Reset
+   Removes default browser spacing so everything looks consistent */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Page body
+   Light blue background required by Task 2 (Boilerplate 5%)
+   Flexbox stacks the nav and main content vertically and centres everything */
+body {
+  background-color: lightblue;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  font-family: 'Roboto', sans-serif;
+}
+
+/* Navigation bar
+   Matches the light blue theme and stacks the heading above the Timer button */
+nav {
+  width: 100%;
+  background-color: white;
+  padding: 10px 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column; /* stacks h1 above the Timer button */
+  align-items: center;
+  gap: 6px;
+}
+
+/* Nav heading
+   Styled with Orbitron to match the timer font and give a consistent look */
+nav h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.5rem;
+  color: rgb(39, 63, 197);
+  letter-spacing: 2px;
+}
+
+/* Timer nav button
+   Simple styled button in the nav bar as required by Task 1 */
+.nav-btn {
+  font-family: 'Roboto', sans-serif;
+  font-size: 16px;
+  padding: 6px 18px;
+  cursor: pointer;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #f0f0f0;
+}
+
+/* Main content area
+   Centres the apple and buttons vertically and horizontally on the page
+   This satisfies Task 2 (Boilerplate 5%) — "center the countdown timer" */
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 30px;
+  padding: 40px;
+}
+
+/* Apple container
+   position: relative here is important — it lets us use position: absolute
+   on the timer text so it sits on top of the apple image */
+.apple-container {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Apple image
+   Sets the size of the apple and nudges it upward slightly for visual balance
+   Task 1 requires the apple to be horizontally centred (handled by main flex) */
+.apple-img {
+  width: 260px;
+  height: 260px;
+  object-fit: contain;
+  display: block;
+  transform: translateY(-20px); /* moves the apple up slightly */
+}
+
+/* Timer text
+   position: absolute places it on top of the apple image
+   Orbitron font and white colour required by Task 2 (Apple 15%)
+   border-radius: 5px is applied here ready for the warning state below */
+#timer {
+  position: absolute;
+  top: 60%; /* positions the text in the lower half of the apple */
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: white; /* default colour — white as required by Task 2 */
+  cursor: default;
+  border-radius: 5px;
+  padding: 4px 10px;
+  transition: color 0.3s, background-color 0.3s;
+}
+
+/* Timer hover effect
+   When the user hovers over the timer it turns yellow — required by Task 2 */
+#timer:hover {
+  color: yellow;
+}
+
+/* Warning state (under 15 seconds)
+   When the timer drops below 15s, JavaScript adds the "warning" class
+   Text turns red and gets a dark rounded background — required by Task 2 (Apple 15%) */
+#timer.warning {
+  color: red;
+  background-color: rgba(0, 0, 0, 0.45); /* dark background with rounded corners */
+}
+
+/* Control buttons row
+   Lays the three buttons out side by side with a gap between them */
+.controls {
+  display: flex;
+  gap: 16px;
+}
+
+/* Shared button styles
+   Roboto font and white text required by Task 2 (Buttons 10%)
+   Transparent border by default so the hover border doesn't shift the layout */
+.controls button {
+  font-family: 'Roboto', sans-serif;
+  color: white;
+  font-size: 15px;
+  padding: 10px 28px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+/* Button hover — black border
+   Black border on hover required by Task 2 (Buttons 10%)
+   :not(:disabled) means disabled buttons don't get the hover effect */
+.controls button:hover:not(:disabled) {
+  border-color: black;
+}
+
+/* Disabled button appearance
+   Faded look so the user knows the button can't be clicked yet — Task 3 */
+.controls button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Individual button colours
+   Green = Start, Red = Stop, Orange = Pause — required by Task 2 (Buttons 10%) */
+#startBtn { background-color: green; }
+#stopBtn  { background-color: red; }
+#pauseBtn { background-color: orange; }
